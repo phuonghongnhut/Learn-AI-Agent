@@ -1,9 +1,9 @@
 """Chạy thử llm_client.py với Ollama, OpenRouter, và Gemini.
 
 Cách dùng:
-    uv run python main.py --provider gemini -q "Xin chào"
-    uv run python main.py --provider openrouter -q "Xin chào"
-    uv run python main.py --provider ollama -q "Xin chào"
+    uv run python main.py --provider gemini
+    uv run python main.py --provider openrouter
+    uv run python main.py --provider ollama
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ import argparse
 import os
 
 from dotenv import load_dotenv
-
 from llm_client import chat, create_client
 
 PROVIDER_DEFAULTS = {
@@ -94,7 +93,7 @@ def main() -> None:
     while True:
         try:
             prompt = input("\nYou> ").strip()
-        except (EOFError, KeyboardInterrupt):
+        except EOFError, KeyboardInterrupt:
             print()
             break
         if not prompt:
