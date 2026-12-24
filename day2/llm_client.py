@@ -18,6 +18,7 @@ def chat(
     prompt: str,
     *,
     system: str | None = None,
+    history: list[dict[str, str]] | None = None,
     temperature: float | None = None,
     max_tokens: int | None = None,
     top_p: float | None = None,
@@ -27,6 +28,8 @@ def chat(
     messages: list[dict[str, str]] = []
     if system:
         messages.append({"role": "system", "content": system})
+    if history:
+        messages.extend(history)
     messages.append({"role": "user", "content": prompt})
 
     params: dict[str, Any] = {

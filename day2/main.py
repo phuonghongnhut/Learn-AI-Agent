@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import argparse
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from llm_client import chat, create_client
+from memory import DEFAULT_MEMORY_FILE, clear_memory, load_memory, save_memory
 
 PROVIDER_DEFAULTS = {
     "ollama": {
@@ -66,6 +68,12 @@ def main() -> None:
     parser.add_argument("--model", help="Ghi đè tên mô hình")
     parser.add_argument("--system", help="System prompt tùy chọn")
     parser.add_argument(
+        "--memory-file",
+        type=Path,
+        default=DEFAULT_MEMORY_FILE,
+        help=f"Đường dẫn file JSON lưu lịch sử chat (mặc định: {DEFAULT_MEMORY_FILE})",
+    )
+    parser.add_argument(
         "--prompt",
         help="Bạn là một trợ lý AI, hãy trả lời ngắn gọn bằng tiếng Việt. giải thích từng bước một",
     )
@@ -89,7 +97,9 @@ def main() -> None:
         print(f"Trả lời: {reply}")
         return
 
-    print("Gõ '/quit' để thoát.")
+    history = load_memory(args.memory_file)
+    print(f"Memory: {args.memory_file} ({len(history)} tin nhắn đã tải)")
+    print("Gõ '/clear' để xóa bộ nhớ, '/quit' để thoát.")
     while True:
         try:
             prompt = input("\nYou> ").strip()
@@ -100,7 +110,15 @@ def main() -> None:
             continue
         if prompt.lower() == "/quit":
             break
-        reply = chat(client, model, prompt, system=args.system)
+        if prompt.lower() == "/clear":
+            history.clear()
+            clear_memory(args.memory_file)
+            print("Đã xóa lịch sử hội thoại.")
+            continue
+        reply = chat(client, model, prompt, system=args.system, history=history)
+        history.append({"role": "user", "content": prompt})
+        history.append({"role": "assistant", "content": reply})
+        save_memory(history, args.memory_file)
         print(f"Bot: {reply}")
 
     print("Tạm biệt!")

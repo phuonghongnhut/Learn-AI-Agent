@@ -1,0 +1,10 @@
+[
+  {
+    "role": "user",
+    "content": "tôi tên gì?"
+  },
+  {
+    "role": "assistant",
+    "content": "Tôi chưa biết tên bạn vì chúng ta chưa trò chuyện trước đó. Bạn tên là gì thế?"
+  }
+]
