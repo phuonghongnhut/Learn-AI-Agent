@@ -80,3 +80,49 @@ git add -A
 git commit -m "day2: <mô tả thay đổi>"
 git push
 ```
+
+## Lộ trình 30 ngày (Cơ bản → Senior AI Engineer)
+
+```text
+Tuần 1 (Day 1–7)     Tuần 2 (Day 8–14)     Tuần 3 (Day 15–21)    Tuần 4 (Day 22–30)
+LLM & Context   ---> Tool Use & ReAct ---> Memory, RAG, State -> Eval & Production
+(Core loop)          (Action loop)         (Knowledge & Persist) (Senior-level)
+```
+
+### Tuần 1 — Nền tảng LLM, Context & Độ tin cậy (Day 1–7)
+- [x] **Day 1:** CLI chat bot kết nối Gemini / OpenRouter / Ollama qua OpenAI-compatible API.
+- [x] **Day 2:** Persistent JSON memory (`memory.py`), truyền `history`, lệnh `/clear`.
+- [ ] **Day 3:** Streaming output (`stream=True`) + đo TTFT và latency.
+- [ ] **Day 4:** Token counting & Sliding Window (giới hạn `N` lượt / budget token).
+- [ ] **Day 5:** Structured Outputs với Pydantic `response_format`.
+- [ ] **Day 6:** Reliability (retry + exponential backoff, timeout, rate limit, fallback provider).
+- [ ] **Day 7:** Refactor mini-framework (`AgentConfig`, `LLMClient`, `ContextManager`) + unit test `pytest` với mock client.
+
+### Tuần 2 — Tool Calling & ReAct Agent Loop (Day 8–14)
+- [ ] **Day 8:** Function Calling / Tool Use cơ bản (`get_time`, `calculator`).
+- [ ] **Day 9:** Tool Registry (`@tool` tự sinh JSON schema từ type hint & docstring, validate bằng Pydantic).
+- [ ] **Day 10:** Agent Loop (ReAct): `Think → Act → Observe → Repeat`, có `max_steps`.
+- [ ] **Day 11:** File & Codebase Tools (`read_file`, `list_dir`, `grep_search`, `write_file`).
+- [ ] **Day 12:** Shell / Web Tool + Sandboxing (timeout, allowlist, cắt output dài).
+- [ ] **Day 13:** Human-in-the-Loop (HITL) xác nhận trước khi chạy tool nguy hiểm.
+- [ ] **Day 14:** Self-Correction on Tool Error (trả lỗi về `role: "tool"` để LLM tự sửa).
+
+### Tuần 3 — Memory nâng cao, RAG & State Persistence (Day 15–21)
+- [ ] **Day 15:** Conversation Summary Memory (tóm tắt lượt cũ + giữ `K` lượt mới nhất).
+- [ ] **Day 16:** Embeddings từ đầu & cosine similarity thuần bằng Python/NumPy.
+- [ ] **Day 17:** Minimal RAG (chunking, index, top-k retrieval, citations).
+- [ ] **Day 18:** Agentic RAG (biến RAG thành tool `search_docs`).
+- [ ] **Day 19:** Long-term Semantic Memory (tách short-term và long-term facts).
+- [ ] **Day 20:** SQLite Persistence & Multi-Session (`/new`, `/sessions`, `/resume <id>`).
+- [ ] **Day 21:** Checkpointing & State Machine (resume giữa chừng khi crash hoặc chờ HITL).
+
+### Tuần 4 — Kiến trúc Senior, Multi-Agent & Production (Day 22–30)
+- [ ] **Day 22:** Planning Pattern (Plan-and-Execute, replan khi gặp lỗi).
+- [ ] **Day 23:** Reflection / Critic Pattern (tự kiểm tra / reviewer agent).
+- [ ] **Day 24:** Multi-Agent / Sub-agents (Orchestrator → Worker, context cô lập).
+- [ ] **Day 25:** MCP (Model Context Protocol) — nạp tool động từ MCP server.
+- [ ] **Day 26:** Observability & Cost Tracking (structured JSON log, trace id, tokens, USD, latency).
+- [ ] **Day 27:** Evaluation Suite (20–30 task chuẩn, `pytest` + LLM-as-a-Judge).
+- [ ] **Day 28:** Security & Guardrails (chống prompt injection cơ bản, redaction secret, `max_cost`).
+- [ ] **Day 29:** API / Deployment Layer (FastAPI + SSE streaming).
+- [ ] **Day 30:** Capstone Project (full eval report + tài liệu kiến trúc & trade-offs).
